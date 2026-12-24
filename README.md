@@ -12,40 +12,40 @@ Each script is self-contained, uses only the Python standard library, and prompt
 
 | Script | Topic | What it does |
 | --- | --- | --- |
-| [`Caser_Cipher.py`](Caser_Cipher.py) | Caesar cipher | Shifts each letter by a fixed amount. Enter a negative shift to decrypt. |
-| [`SubstitutionCipher.py`](SubstitutionCipher.py) | Simple substitution | Replaces each letter using a 26-letter key alphabet |
-| [`VignereCipher.py`](VignereCipher.py) | Vigenère cipher | Shifts letters using a repeating keyword |
-| [`VenumCipher.py`](VenumCipher.py) | Autokey cipher | Like Vigenère, but the message itself extends the key |
+| [`caesar_cipher.py`](caesar_cipher.py) | Caesar cipher | Shifts each letter by a fixed amount. Enter a negative shift to decrypt. |
+| [`substitution_cipher.py`](substitution_cipher.py) | Simple substitution | Replaces each letter using a 26-letter key alphabet |
+| [`vigenere_cipher.py`](vigenere_cipher.py) | Vigenère cipher | Shifts letters using a repeating keyword |
+| [`autokey_cipher.py`](autokey_cipher.py) | Autokey cipher | Like Vigenère, but the message itself extends the key |
 
 ### Cryptanalysis
 
 | Script | Topic | What it does |
 | --- | --- | --- |
-| [`FrequecyAnalysis.py`](FrequecyAnalysis.py) | Frequency analysis | Counts and ranks the letters in a ciphertext |
+| [`frequency_analysis.py`](frequency_analysis.py) | Frequency analysis | Counts and ranks the letters in a ciphertext |
 
 ### Modern symmetric ciphers
 
 | Script | Topic | What it does |
 | --- | --- | --- |
-| [`RC4.PY`](RC4.PY) | RC4 stream cipher | Full implementation: key scheduling (KSA) and keystream generation (PRGA) |
-| [`DES.PY`](DES.PY) | DES (simplified) | One Feistel round on a 64-bit block, with XOR as the round function |
-| [`AES.PY`](AES.PY) | AES (simplified) | Only the AddRoundKey (XOR) step, on a 128-bit block |
+| [`rc4.py`](rc4.py) | RC4 stream cipher | Full implementation: key scheduling (KSA) and keystream generation (PRGA) |
+| [`simplified_des.py`](simplified_des.py) | DES (simplified) | One Feistel round on a 64-bit block, with XOR as the round function |
+| [`simplified_aes.py`](simplified_aes.py) | AES (simplified) | Only the AddRoundKey (XOR) step, on a 128-bit block |
 
 ### Random number generation
 
 | Script | Topic | What it does |
 | --- | --- | --- |
-| [`LinearCongruentialgen.PY`](LinearCongruentialgen.PY) | Linear congruential generator | Generates `X(n+1) = (a * X(n) + c) mod m` |
-| [`Ansirng.py`](Ansirng.py) | Secure random bytes | Uses Python's `secrets` module to get random bytes from the operating system |
+| [`linear_congruential_generator.py`](linear_congruential_generator.py) | Linear congruential generator | Generates `X(n+1) = (a * X(n) + c) mod m` |
+| [`secure_random.py`](secure_random.py) | Secure random bytes | Uses Python's `secrets` module to get random bytes from the operating system |
 
 ## Getting started
 
 You need Python 3.6 or later. There is nothing else to install.
 
 ```bash
-git clone https://github.com/Durgesh-Potukuchi/DataPrivacyCodes.git python-cipher-lab
+git clone https://github.com/Durgesh-Potukuchi/python-cipher-lab.git
 cd python-cipher-lab
-python VignereCipher.py
+python vigenere_cipher.py
 ```
 
 On some systems the command is `python3` instead of `python`.
@@ -87,10 +87,10 @@ Generated sequence:
 
 ## Try it: break a Caesar cipher
 
-1. Run `Caser_Cipher.py` on a long English paragraph with a shift of your choice.
-2. Paste the result into `FrequecyAnalysis.py`.
+1. Run `caesar_cipher.py` on a long English paragraph with a shift of your choice.
+2. Paste the result into `frequency_analysis.py`.
 3. The most common letter probably stands for `E`. The distance between the two is the shift.
-4. Run `Caser_Cipher.py` again with the negative of that shift to recover the message.
+4. Run `caesar_cipher.py` again with the negative of that shift to recover the message.
 
 This works because a Caesar cipher changes the letters but keeps their frequencies. Short messages may not have enough letters for it to work.
 
@@ -103,7 +103,7 @@ This works because a Caesar cipher changes the letters but keeps their frequenci
 - **Characters:** the classical ciphers, DES and AES expect plain English (ASCII) text.
 - **RC4** is implemented in full, but the algorithm itself is broken and should not be used in new systems.
 - **LCG** output is predictable and must never be used for keys or passwords.
-- **`Ansirng.py`** is a wrapper around `secrets`, not an implementation of an ANSI generator such as X9.17.
+- **`secure_random.py`** is a wrapper around `secrets`, not an implementation of an ANSI generator such as X9.17.
 
 ## Author
 
